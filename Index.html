@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('Styles'); ?>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="university-header">
+        <div class="brand-mark">UoB</div>
+        <div>
+          <p class="eyebrow">Department of Electrical and Electronic Engineering</p>
+          <h1>University of Brahmanbaria</h1>
+          <p class="subheading">Digital Logic Design · Online Assessment</p>
+        </div>
+      </header>
+
+      <section id="registration" class="panel registration-panel">
+        <div class="section-kicker">ONLINE QUIZ · 30 MARKS</div>
+        <h2>Student Registration</h2>
+        <p class="muted">Enter your details carefully before starting the assessment.</p>
+        <form id="registrationForm">
+          <label>Full Name<input id="studentName" name="name" maxlength="100" required placeholder="Enter your full name"></label>
+          <label>Student Roll Number<input id="studentRoll" name="roll" maxlength="30" required placeholder="Enter your roll number"></label>
+          <label>Batch Number<input id="studentBatch" name="batch" maxlength="30" required placeholder="Enter your batch number"></label>
+          <button class="primary-button" id="startButton" type="submit">Start Quiz <span>→</span></button>
+        </form>
+        <div class="notice"><strong>Instructions:</strong> 30 questions · 1 mark each · 50 seconds per question. Submitted or skipped questions cannot be revisited.</div>
+        <p id="registrationError" class="error" role="alert"></p>
+      </section>
+
+      <section id="quiz" class="panel quiz-panel hidden">
+        <div class="quiz-topline">
+          <div><span class="section-kicker">DIGITAL LOGIC DESIGN</span><p id="studentIdentity" class="student-identity"></p></div>
+          <div class="timer" id="timer" aria-live="off"><span class="timer-dot"></span><span id="timerValue">50</span><small>SEC</small></div>
+        </div>
+        <div class="progress-row"><span id="questionCounter">Question 1 of 30</span><span id="progressPercent">3%</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <div class="question-area">
+          <p class="question-label">QUESTION</p>
+          <h2 id="questionText">Loading question...</h2>
+          <div id="options" class="options"></div>
+        </div>
+        <div class="action-row">
+          <button id="skipButton" class="secondary-button" type="button">Skip Question</button>
+          <button id="submitButton" class="primary-button" type="button" disabled>Submit Answer <span>→</span></button>
+        </div>
+        <p id="quizError" class="error" role="alert"></p>
+        <p class="muted small center">Once submitted or skipped, you cannot return to this question.</p>
+      </section>
+
+      <section id="result" class="panel result-panel hidden">
+        <div class="success-icon">✓</div>
+        <p class="section-kicker">ASSESSMENT COMPLETED</p>
+        <h2>Your quiz has been successfully submitted.</h2>
+        <p class="muted">Thank you for participating. Your result has been recorded.</p>
+        <div class="score-display"><strong id="finalMarks">0/30</strong><span id="finalPercentage">0%</span></div>
+        <div id="resultDetails" class="result-grid"></div>
+        <p class="notice">Correct answers are not displayed. Please contact your course teacher if you have any questions about your result.</p>
+      </section>
+
+      <footer>© University of Brahmanbaria · Department of EEE</footer>
+    </main>
+    <?!= include('Client'); ?>
+  </body>
+</html>
